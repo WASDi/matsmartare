@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
-import ItemList from './components/ItemList.js';
-import SelectPanel from './components/SelectPanel.js';
-import Headroom from 'react-headroom';
+import ItemList from './components/ItemList.jsx';
+import SelectPanel from './components/SelectPanel.jsx';
+import Headroom from './components/Headroom.jsx';
 import filterSort from './util/ItemListFiltererSorter';
 import './ItemPage.css';
 
@@ -52,7 +52,7 @@ class ItemPage extends Component {
               Matsmartare
               <div className="menuButton" onClick={this.props.onMenuClick}>
                 <svg width="28" height="28" fill="none" style={{verticalAlign: 'middle'}}>
-                  <path stroke="black" strokeLinecap="round" strokeWidth="2" d="M5 6h18M5 14h18M5 22h18M5"></path>
+                  <path stroke="black" strokeLinecap="round" strokeWidth="2" d="M5 6h18M5 14h18M5 22h18"></path>
                 </svg>
               </div>
               <div className="menuButton" onClick={this.props.onMultisearchClick}>

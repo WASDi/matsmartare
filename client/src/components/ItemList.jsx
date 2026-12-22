@@ -1,5 +1,6 @@
 import React, { PureComponent } from 'react';
-import {List, AutoSizer, WindowScroller} from 'react-virtualized';
+import { List } from 'react-virtualized';
+import { AutoSizer } from 'react-virtualized-auto-sizer';
 import './ItemList.css';
 
 const MAX_HOURS_OLD_FOR_NEW = 48;
@@ -23,32 +24,27 @@ export default class ItemList extends PureComponent {
 
   componentDidUpdate(prevProps) {
     if (prevProps.items !== this.props.items) {
-      this.listRef.forceUpdateGrid();
+      this.listRef?.forceUpdateGrid();
     }
   }
 
   render () {
     return (
       <div>
-        <WindowScroller>
-        {({ height, scrollTop }) => (
-          <AutoSizer disableHeight>
-              {({ width }) => (
-                <List
-                  autoHeight
-                  ref={listRef => { this.listRef = listRef }}
-                  overscanRowCount={5}
-                  rowCount={this.props.items.length}
-                  rowHeight={ROW_HEIGHT}
-                  rowRenderer={this._rowRenderer}
-                  width={width}
-                  height={height}
-                  scrollTop={scrollTop}
-                />
-              )}
-            </AutoSizer>
+        <AutoSizer
+          renderProp={({ width }) => width === undefined ? null : (
+            <List
+              ref={listRef => { this.listRef = listRef }}
+              scrollElement="window"
+              role="grid"
+              overscanRowCount={5}
+              rowCount={this.props.items.length}
+              rowHeight={ROW_HEIGHT}
+              rowRenderer={this._rowRenderer}
+              width={width}
+            />
           )}
-          </WindowScroller>
+        />
       </div>
     )
   }

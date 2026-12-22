@@ -1,4 +1,4 @@
-import dateFormat from 'dateformat';
+import { formatDateTime } from './DateFormatter.js';
 import formatPrice from './PriceFormatter.js'
 
 const TIMESTAMP_NOW = Math.round(new Date().getTime() / 1000);
@@ -21,7 +21,7 @@ function fetchItems(callback) {
           priceFormatted: formatPrice(element.price),
           discount: element.discount,
           best_before: element.best_before ? element.best_before : null,
-          first_seen: dateFormat(firstSeenDate, "yyyy-mm-dd HH:MM"),
+          first_seen: formatDateTime(firstSeenDate),
           not_waste: element.not_waste,
           hoursOld: hoursOld
         });

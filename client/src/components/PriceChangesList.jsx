@@ -1,5 +1,6 @@
 import React, { PureComponent } from 'react';
-import {List, AutoSizer, WindowScroller} from 'react-virtualized';
+import { List } from 'react-virtualized';
+import { AutoSizer } from 'react-virtualized-auto-sizer';
 import './PriceChangesList.css';
 
 const ROW_HEIGHT = 80;
@@ -27,25 +28,20 @@ export default class PriceChangesList extends PureComponent {
   render () {
     return (
       <div>
-        <WindowScroller>
-        {({ height, scrollTop }) => (
-          <AutoSizer disableHeight>
-              {({ width }) => (
-                <List
-                  autoHeight
-                  ref={listRef => { this.listRef = listRef }}
-                  overscanRowCount={5}
-                  rowCount={this.state.items.length}
-                  rowHeight={ROW_HEIGHT}
-                  rowRenderer={this._rowRenderer}
-                  width={width}
-                  height={height}
-                  scrollTop={scrollTop}
-                />
-              )}
-            </AutoSizer>
+        <AutoSizer
+          renderProp={({ width }) => width === undefined ? null : (
+            <List
+              ref={listRef => { this.listRef = listRef }}
+              scrollElement="window"
+              role="grid"
+              overscanRowCount={5}
+              rowCount={this.state.items.length}
+              rowHeight={ROW_HEIGHT}
+              rowRenderer={this._rowRenderer}
+              width={width}
+            />
           )}
-          </WindowScroller>
+        />
       </div>
     )
   }

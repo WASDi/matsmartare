@@ -6,7 +6,7 @@
 
 .menuHeader {
   max-width: 900px;
-  background: url('./../public/bg.jpg');
+  background: url('/bg.jpg');
   background-position: center top;
   margin: auto;
   padding-top: 7px;

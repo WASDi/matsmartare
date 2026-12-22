@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
-import Headroom from 'react-headroom';
+import Headroom from './components/Headroom.jsx';
 
 import './PriceChangesPage.css';
-import PriceChangesList from './components/PriceChangesList.js';
+import PriceChangesList from './components/PriceChangesList.jsx';
 
 
 class PriceChangesPage extends Component {
@@ -22,7 +22,7 @@ class PriceChangesPage extends Component {
             Prisändringar
             <div className="menuButton" onClick={this.props.onMenuClick}>
               <svg width="28" height="28" fill="none" style={{verticalAlign: 'middle'}}>
-                <path stroke="black" strokeLinecap="round" strokeWidth="2" d="M5 6h18M5 14h18M5 22h18M5"></path>
+                <path stroke="black" strokeLinecap="round" strokeWidth="2" d="M5 6h18M5 14h18M5 22h18"></path>
               </svg>
             </div>
           </div>

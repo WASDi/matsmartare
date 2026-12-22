@@ -1,4 +1,4 @@
-import dateFormat from 'dateformat';
+import { formatDate } from './DateFormatter.js';
 import formatPrice from './PriceFormatter.js'
 
 function createItemIdMap(items) {
@@ -20,7 +20,7 @@ function generatePriceChangeItems(items, priceChangesRaw) {
         item: item,
         priceBefore: formatPrice(raw.price_before),
         priceAfter: formatPrice(raw.price_after),
-        dateOfChange: dateFormat(raw.created * 1000, "yyyy-mm-dd"),
+        dateOfChange: formatDate(new Date(raw.created * 1000)),
         becameCheaper: raw.price_after < raw.price_before
       });
     }

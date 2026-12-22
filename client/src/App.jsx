@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
 import fetchItems from './util/ItemFetcher.js';
 import generatePriceChangeItems from './util/PriceChangesItemsGenerator.js';
-import ItemPage from './ItemPage.js';
-import MenuPage from './MenuPage.js';
-import PriceChangesPage from './PriceChangesPage.js';
-import MultisearchPage from './MultisearchPage.js';
+import ItemPage from './ItemPage.jsx';
+import MenuPage from './MenuPage.jsx';
+import PriceChangesPage from './PriceChangesPage.jsx';
+import MultisearchPage from './MultisearchPage.jsx';
 import Categories from './util/Categories.js';
 
 const LOADING_PAGE = 0;

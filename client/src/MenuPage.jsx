@@ -1,5 +1,5 @@
 import React, { PureComponent } from 'react';
-import MyButton from './components/MyButton.js';
+import MyButton from './components/MyButton.jsx';
 import './MenuPage.css';
 
 class MenuPage extends PureComponent {

@@ -1,5 +1,5 @@
 import React, { PureComponent } from 'react';
-import Dropdown from './Dropdown.js';
+import Dropdown from './Dropdown.jsx';
 
 import './SelectPanel.css';
 
